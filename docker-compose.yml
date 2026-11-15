@@ -44,6 +44,12 @@ services:
     working_dir: /workspace
     environment:
       DESAKOTA_DATA_DIR: /workspace/data
+      # Python sees /workspace on sys.path so `from desakota...` resolves to
+      # the bind-mounted source. The Dockerfile installs locked deps but
+      # skips the local package (`uv sync --frozen --no-install-project`) so
+      # edits reload live; this is the matching runtime half. Mirrors pytest's
+      # [tool.pytest.ini_options] pythonpath = ["."].
+      PYTHONPATH: /workspace
       # Make the running container see Postgres on the compose network.
       # Harmless when postgres isn't up — nothing in the current phase
       # reads these.
@@ -79,6 +85,8 @@ services:
     working_dir: /workspace
     environment:
       DESAKOTA_DATA_DIR: /workspace/data
+      # See dev service for why /workspace is on sys.path.
+      PYTHONPATH: /workspace
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
