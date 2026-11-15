@@ -145,18 +145,26 @@ on the WSL filesystem if iteration feels sluggish.
 ## Layout
 
 ```
-desakota/           Importable support code, typed and tested
-  paths.py            Data-tree layout (DataLayout)
-  crs.py              Named CRS constants (WGS84 / UTM 48N / equal-area)
-  stac.py             Planetary Computer STAC client + LULC collection search
-  landcover.py        LULC window clip (cached) + built-up fraction per polygon
-  highways.py         OSM roads (Geofabrik reader, Overpass fetcher) + route tiers
-notebooks/          Exploratory notebooks, numbered in reading order
-tests/              pytest (never touches the network)
+desakota/             Promoted (stack-ready) support code, typed and tested
+  paths.py              Data-tree layout (DataLayout)
+  crs.py                Named CRS constants (WGS84 / UTM 48N / equal-area)
+  stac.py               Planetary Computer STAC client + LULC collection search
+  landcover.py          LULC window clip (cached) + built-up fraction per polygon
+  highways.py           OSM roads (Geofabrik reader, Overpass fetcher) + route tiers
+  hexgrid.py            H3 hexagon grid clipped to an AOI
+  lab/                Staging (hypothesis-shaped). Reusable across notebooks,
+                      not yet blessed for the stack. See CLAUDE.md "Conventions"
+    esda.py             Queen-contiguity weights with island attachment
+    patches.py          Alpha-shape patches on a binary hex mask + shape metrics
+    frontage.py         Chainage axis, road pieces, ribbon runs, frontage counts
+notebooks/            Exploratory notebooks, numbered in reading order
+tests/                pytest (never touches the network); tests/lab/ mirrors desakota/lab/
 data/
-  raw/                Source data as downloaded. Only fetchers write here, once
-  interim/            Intermediates, rebuildable from raw/
-  processed/          Analysis-ready outputs, rebuildable from raw/
+  raw/                  Source data as downloaded. Only fetchers write here, once
+  interim/              Intermediates, rebuildable from raw/
+  processed/            Analysis-ready outputs, rebuildable from raw/
+Dockerfile            See "Docker" above. Only the dev/jupyter stack for now
+docker-compose.yml
 ```
 
 ## Libraries
