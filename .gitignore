@@ -56,3 +56,11 @@ outputs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Frontend (web/)
+web/node_modules/
+web/dist/
+web/.svelte-kit/
+web/public/mock/
+web/pnpm-debug.log*
+web/npm-debug.log*
