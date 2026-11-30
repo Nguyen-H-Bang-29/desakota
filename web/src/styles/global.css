@@ -1,0 +1,25 @@
+@import "./tokens.css";
+@import "./typography.css";
+@import "./reset.css";
+
+/* MapLibre's css (required for controls, popups, and attribution). */
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* Tune the MapLibre chrome to match our tokens: smaller, warmer, no blue. */
+.maplibregl-ctrl-group {
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--surface-raised) !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border) !important;
+}
+.maplibregl-ctrl-attrib {
+  background: oklch(99% 0 0 / 0.72) !important;
+  font-size: 10px !important;
+  color: var(--text-soft) !important;
+}
+:root[data-theme="dark"] .maplibregl-ctrl-attrib {
+  background: oklch(10% 0 0 / 0.65) !important;
+}

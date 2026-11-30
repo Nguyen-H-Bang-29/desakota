@@ -1,0 +1,134 @@
+/* Design tokens.
+ *
+ * Three palettes coexist: LISA (GeoDa convention), sequential built_frac
+ * (ochre-to-charcoal, chosen not to clash with LISA red/blue), and UI chrome
+ * (ink-teal accent + neutrals).
+ */
+
+:root {
+  /* Neutrals. 5-step ramp, warm-neutral so maps don't read as cold. */
+  --n-00: oklch(99% 0.004 95);
+  --n-05: oklch(97% 0.004 95);
+  --n-10: oklch(93% 0.005 95);
+  --n-20: oklch(86% 0.006 95);
+  --n-40: oklch(68% 0.008 95);
+  --n-60: oklch(48% 0.01 95);
+  --n-80: oklch(28% 0.012 95);
+  --n-95: oklch(14% 0.014 95);
+
+  /* UI accent: desaturated ink-teal. Neither red nor blue, so it never
+     competes with LISA. */
+  --accent: oklch(52% 0.065 215);
+  --accent-weak: oklch(52% 0.065 215 / 0.12);
+  --accent-ink: oklch(32% 0.045 215);
+
+  /* Semantic surfaces. */
+  --surface: var(--n-00);
+  --surface-sunk: var(--n-05);
+  --surface-raised: #ffffff;
+  --border: var(--n-10);
+  --border-strong: var(--n-20);
+  --text: var(--n-95);
+  --text-soft: var(--n-60);
+  --text-faint: var(--n-40);
+
+  /* LISA categorical. GeoDa convention: HH red, LL blue, HL pink, LH light
+     blue. Expected by researchers; deviation costs more than it buys. */
+  --lisa-hh: #d7191c;
+  --lisa-ll: #2c7bb6;
+  --lisa-hl: #fdae61;
+  --lisa-lh: #abd9e9;
+  --lisa-ns: var(--n-10); /* not significant / background */
+
+  /* built_frac sequential 0 -> 1. Ochre to charcoal: reads as "intensity of
+     built fabric", stays out of LISA red/blue. 5 stops; interpolated at
+     runtime by MapLibre. */
+  --bf-0: #f4ead5;
+  --bf-1: #d9b26a;
+  --bf-2: #a8793e;
+  --bf-3: #6d4a24;
+  --bf-4: #2a1c10;
+
+  /* Typographic scale. clamp() for fluid rhythm. */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-base: 0.875rem; /* 14 */
+  --text-md: 1rem; /* 16 */
+  --text-lg: clamp(1.125rem, 0.9rem + 1vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+
+  /* Weights. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing. 4px base. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Radii. Small for a research instrument; nothing pillowy. */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+
+  /* Elevation. Flat by default; one subtle lift for floating panels. */
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
+  --shadow-md:
+    0 2px 4px oklch(0% 0 0 / 0.05), 0 8px 24px oklch(0% 0 0 / 0.06);
+
+  /* Motion. Compositor-friendly, cubic-bezier matches the "editorial" ease. */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout. */
+  --chrome-topbar-h: 48px;
+  --chrome-panel-w: 360px;
+  --chrome-rail-w: 280px;
+}
+
+/* Dark theme. Deliberate, not auto-invert: shifts the neutral ramp cooler,
+ * dims the LISA palette so it survives on a dark basemap, keeps the
+ * sequential ochre ramp (it still reads "built intensity" on dark). */
+:root[data-theme="dark"] {
+  --n-00: oklch(14% 0.008 240);
+  --n-05: oklch(18% 0.008 240);
+  --n-10: oklch(22% 0.009 240);
+  --n-20: oklch(30% 0.01 240);
+  --n-40: oklch(50% 0.012 240);
+  --n-60: oklch(68% 0.014 240);
+  --n-80: oklch(84% 0.01 240);
+  --n-95: oklch(96% 0.008 240);
+
+  --accent: oklch(68% 0.09 215);
+  --accent-weak: oklch(68% 0.09 215 / 0.18);
+  --accent-ink: oklch(82% 0.07 215);
+
+  --surface: var(--n-00);
+  --surface-sunk: oklch(10% 0.008 240);
+  --surface-raised: var(--n-05);
+  --border: var(--n-10);
+  --border-strong: var(--n-20);
+  --text: var(--n-95);
+  --text-soft: var(--n-60);
+  --text-faint: var(--n-40);
+
+  --lisa-hh: #ef5350;
+  --lisa-ll: #5a9bd4;
+  --lisa-hl: #f2a65a;
+  --lisa-lh: #a7cde0;
+  --lisa-ns: var(--n-20);
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.35);
+  --shadow-md:
+    0 2px 4px oklch(0% 0 0 / 0.45), 0 8px 24px oklch(0% 0 0 / 0.5);
+}
